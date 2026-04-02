@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetFlow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <main class="app-shell">
+    <section class="hero glass">
+      <div>
+        <span class="eyebrow">Budget mensuel • Prototype local</span>
+        <h1>BudgetFlow</h1>
+        <p>Une app élégante pour suivre revenus, dépenses, objectifs et santé financière mois par mois.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="seedBtn" class="secondary">Charger démo</button>
+        <button id="exportBtn" class="secondary">Exporter JSON</button>
+        <label class="import-label secondary">Importer JSON<input id="importInput" type="file" accept="application/json" hidden /></label>
+      </div>
+    </section>
+
+    <section class="top-grid">
+      <div class="glass card spotlight">
+        <div class="month-row">
+          <div>
+            <div class="mini-label">Mois actif</div>
+            <h2 id="monthTitle">—</h2>
+          </div>
+          <select id="monthPicker"></select>
+        </div>
+        <div class="totals-grid" id="summaryCards"></div>
+      </div>
+      <div class="glass card goal-card">
+        <div class="mini-label">Objectif d'épargne</div>
+        <div class="goal-amount" id="goalAmount">0 CAD</div>
+        <div class="progress-track"><div id="goalProgress" class="progress-bar"></div></div>
+        <div id="goalText" class="goal-text">Ajoute ton objectif mensuel.</div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section class="glass card form-card">
+        <div class="section-head"><h3>Ajouter une transaction</h3></div>
+        <form id="transactionForm" class="form-grid">
+          <label>Description<input name="description" required /></label>
+          <label>Montant<input name="amount" type="number" step="0.01" required /></label>
+          <label>Type
+            <select name="type">
+              <option value="income">Revenu</option>
+              <option value="expense">Dépense</option>
+            </select>
+          </label>
+          <label>Catégorie
+            <select name="category">
+              <option>Loyer</option><option>Transport</option><option>Alimentation</option><option>Salaire</option><option>Loisirs</option><option>Factures</option><option>Épargne</option><option>Autre</option>
+            </select>
+          </label>
+          <label>Date<input name="date" type="date" required /></label>
+          <label>Mois cible<input name="month" type="month" required /></label>
+          <label class="full">Note<textarea name="note" rows="3"></textarea></label>
+          <button type="submit">Enregistrer</button>
+        </form>
+      </section>
+
+      <section class="glass card form-card">
+        <div class="section-head"><h3>Paramètres du mois</h3></div>
+        <form id="monthForm" class="form-grid">
+          <label>Mois<input name="month" type="month" required /></label>
+          <label>Budget max dépenses<input name="budget" type="number" step="0.01" /></label>
+          <label>Objectif d'épargne<input name="goal" type="number" step="0.01" /></label>
+          <label class="full">Note du mois<input name="monthNote" /></label>
+          <button type="submit">Sauvegarder le mois</button>
+        </form>
+      </section>
+    </section>
+
+    <section class="glass card analytics-card">
+      <div class="section-head">
+        <h3>Répartition des dépenses</h3>
+        <div class="mini-label">Top catégories du mois</div>
+      </div>
+      <div id="categoryBreakdown" class="category-list"></div>
+    </section>
+
+    <section class="glass card table-card">
+      <div class="section-head">
+        <h3>Transactions</h3>
+        <input id="searchInput" placeholder="Chercher description ou catégorie" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Description</th><th>Type</th><th>Catégorie</th><th>Date</th><th>Montant</th><th>Action</th></tr>
+          </thead>
+          <tbody id="transactionsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty hidden">Aucune transaction pour ce filtre.</div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
